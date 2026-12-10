@@ -267,7 +267,7 @@ class MiniMaxH3SelfLiftSeedHunt:
         import folder_paths
         import torch
         import comfy.nested_tensor
-        from comfy.model_management import throw_exception_if_processing_interrupted
+        from .interrupt_compat import throw_if_interrupted as throw_exception_if_processing_interrupted
         from .selflift_nodes import MiniMaxH3ChainSelfLiftSampler, _stage_model, upscaler_models
         from .selflift_upscalers import validate_upscaler_grid
         from .selflift_settings import canonical_settings, lift_settings

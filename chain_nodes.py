@@ -20710,15 +20710,13 @@ def _select_review_candidate(
 
 
 def _throw_if_review_interrupted() -> None:
-    """Honor ComfyUI Stop/Cancel while an async Review Gate is waiting."""
-    try:
-        import comfy.model_management as model_management
-    except ImportError:
-        return
-    check = getattr(
-        model_management, "throw_exception_if_processing_interrupted", None)
-    if callable(check):
-        check()
+    """Honor ComfyUI Stop/Cancel while an async Review Gate is waiting.
+
+    ComfyUI 0.48+ records interrupts per prompt while an async node waits,
+    so the global flag alone misses Stop and targeted job cancellation.
+    """
+    from .interrupt_compat import throw_if_interrupted
+    throw_if_interrupted()
 
 
 def _release_loop_boundary_resources(
